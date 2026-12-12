@@ -22,7 +22,7 @@ A full-stack RSS server and reader. Users register, sign in and add RSS feeds; t
 - 
 
 ## Project structure
-
+```
 rss-blog-app/
 ├── backend/
 │   ├── api/                 # Next.js API app
@@ -38,17 +38,18 @@ rss-blog-app/
 ├── docker-compose.yml
 ├── .env.example
 └── README.md
-
+```
 
 ## Tech stack
 
-Layer	       |   Technology
----------------------------------
-Frontend	   |   Next.js, React, TypeScript, Tailwind CSS
-Backend	     |   Node.js, Express
-Database	   |   PostgreSQL via Sequelize
-Auth	       |   JWT, bcrypt
-Packaging	   |   Docker, Docker Compose
+| Layer | Technology |
+|---|---|
+| Frontend | Next.js, React, TypeScript, Tailwind CSS |
+| Backend API | Next.js 16 (route handlers), TypeScript |
+| Database | SQLite via Prisma ORM |
+| Auth | JWT in a cookie, bcryptjs password hashing |
+| RSS | rss-parser |
+| Packaging | Docker, Docker Compose |
 
 
 ## Getting started
