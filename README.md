@@ -116,8 +116,9 @@ The frontend is then at http://localhost:3000.
 > Never commit `.env`, `.env.local` or the `.db` file. Only the `.env.example` files are tracked.
 
 ## Data model
+
 ```mermaid
-ER-Diagram
+erDiagram
     User ||--o{ Post : writes
     Feed |o--o{ User : "last viewed by"
     Feed ||--o{ FeedRequestLog : receives
