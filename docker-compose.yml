@@ -3,36 +3,33 @@ services:
     build:
       context: ./frontend
       args:
-        NEXT_PUBLIC_API_URL: http://34.199.249.128:3000
-
+        # Baked into the client bundle at build time, so it must be a URL the
+        # *browser* can reach (not the internal Docker hostname).
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:3000}
     ports:
-      - "80:3000"
-
+      - "${FRONTEND_PORT:-80}:3000"
     depends_on:
       - api
-
     environment:
       - NODE_ENV=production
+      # Server-side calls from the frontend container use the Docker network
       - API_INTERNAL_URL=http://api:3000
-
     restart: unless-stopped
 
   api:
-    build: ./api
+    build: ./backend/api # change to ./api if your api folder is at the repo root
     ports:
-      - "3000:3000" # Next.js default port for API app
-
+      - "${API_PORT:-3000}:3000"
     environment:
       - NODE_ENV=production
-      - FRONTEND_URL=${FRONTEND_URL}
-      - JWT_SECRET=${JWT_SECRET}
-      - DATABASE_URL=file:/app/prisma/credsdb.db # Absolute path in container"
-      - COOKIE_SECURE=false
-
+      - FRONTEND_URL=${FRONTEND_URL:-http://localhost}
+      # Compose refuses to start if this is unset, so there is no weak default
+      - JWT_SECRET=${JWT_SECRET:?Set JWT_SECRET in your .env file}
+      - DATABASE_URL=file:/app/prisma/credsdb.db # absolute path inside the container
+      # Set to true once the site is served over HTTPS
+      - COOKIE_SECURE=${COOKIE_SECURE:-false}
     volumes:
-      - ./api/prisma:/app/prisma # Mount prisma folder
-      - /app/node_modules # Keep container's node_modules
-
+      - ./backend/api/prisma:/app/prisma # persist the SQLite database
+      - /app/node_modules # keep the container's own node_modules
     command: sh -c "npx prisma migrate deploy && npm run start"
-
     restart: unless-stopped
