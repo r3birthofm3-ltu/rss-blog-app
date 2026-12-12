@@ -1,0 +1,38 @@
+services:
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        NEXT_PUBLIC_API_URL: http://34.199.249.128:3000
+
+    ports:
+      - "80:3000"
+
+    depends_on:
+      - api
+
+    environment:
+      - NODE_ENV=production
+      - API_INTERNAL_URL=http://api:3000
+
+    restart: unless-stopped
+
+  api:
+    build: ./api
+    ports:
+      - "3000:3000" # Next.js default port for API app
+
+    environment:
+      - NODE_ENV=production
+      - FRONTEND_URL=${FRONTEND_URL}
+      - JWT_SECRET=${JWT_SECRET}
+      - DATABASE_URL=file:/app/prisma/credsdb.db # Absolute path in container"
+      - COOKIE_SECURE=false
+
+    volumes:
+      - ./api/prisma:/app/prisma # Mount prisma folder
+      - /app/node_modules # Keep container's node_modules
+
+    command: sh -c "npx prisma migrate deploy && npm run start"
+
+    restart: unless-stopped
