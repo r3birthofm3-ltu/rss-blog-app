@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Load Test Feed</title>
+    <link>http://localhost:3000</link>
+    <description>Static feed for load testing</description>
+    <item>
+      <title>Test Item 1</title>
+      <link>http://localhost:3000/test-1</link>
+      <pubDate>Mon, 01 Jan 2026 00:00:00 GMT</pubDate>
+    </item>
+  </channel>
+</rss>

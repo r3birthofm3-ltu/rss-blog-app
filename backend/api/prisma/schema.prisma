@@ -1,0 +1,106 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"  
+}
+
+enum Role {
+  ADMIN  
+  USER
+}
+
+enum FeedStatus {
+  UP
+  DOWN
+  UNKNOWN
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  username  String   @unique
+  email     String   @unique
+  password  String
+  role      Role   @default(USER)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  
+  posts     Post[]   // add this
+  lastViewedFeedId Int?
+  lastViewedFeed   Feed? @relation(fields: [lastViewedFeedId], references: [id])
+}
+
+model Post {
+  id          Int      @id @default(autoincrement())
+  title       String
+  slug        String   @unique
+  description String
+  content     String
+  imageUrl    String?
+  published   Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  authorId    Int
+  author      User     @relation(fields: [authorId], references: [id], onDelete: Cascade)
+
+  @@index([authorId])
+  @@index([published, createdAt])
+}
+
+model RequestLog {
+  id         Int      @id @default(autoincrement())
+  method     String
+  path       String
+  statusCode Int
+  createdAt  DateTime @default(now())
+
+  @@index([path])
+  @@index([createdAt])
+}
+
+model Feed {
+  id            Int        @id @default(autoincrement())
+  url           String     @unique
+  title         String?
+  isPreset      Boolean    @default(false)
+  status        FeedStatus @default(UNKNOWN)
+  lastCheckedAt DateTime?
+  lastError     String?
+  createdAt     DateTime   @default(now())
+
+  requests      FeedRequestLog[]
+  viewedByUsers User[]
+
+  @@index([status])
+}
+
+model Client {
+  id          String   @id
+  firstSeenAt DateTime @default(now())
+  lastSeenAt  DateTime @updatedAt
+
+  requests    FeedRequestLog[]
+}
+
+model FeedRequestLog {
+  id         Int      @id @default(autoincrement())
+  feedId     Int
+  feed       Feed     @relation(fields: [feedId], references: [id], onDelete: Cascade)
+  clientId   String
+  client     Client   @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  statusCode Int
+  success    Boolean
+  createdAt  DateTime @default(now())
+
+  @@index([feedId])
+  @@index([clientId])
+  @@index([createdAt])
+}

@@ -1,0 +1,5 @@
+node_modules
+npm-debug.log
+.next
+echo "api/prisma/*.db" >> .gitignore
+echo "api/prisma/*.db-journal" >> .gitignore
