@@ -1,0 +1,135 @@
+.dropdown-menu {
+  transition: all 0.3s ease-in-out;
+  transform-origin: top center;
+  opacity: 0;
+  transform: scaleY(0);
+  display: block;
+  pointer-events: none;
+  max-height: 0;
+  overflow: hidden;
+  padding: 0;
+  border: none;
+}
+
+.dropdown-menu.show {
+  opacity: 1;
+  transform: scaleY(1);
+  pointer-events: auto;
+  max-height: 500px;
+  padding: 0.5rem;
+  border: 1px solid rgba(229, 1, 1, 0.15);
+}
+
+.dropdown-menu .dropdown-inner {
+  opacity: 0;
+  transition: opacity 0.2s ease-in-out 0.1s;
+}
+
+.dropdown-menu.show .dropdown-inner {
+  opacity: 1;
+}
+
+.dropdown-item-wrapper {
+  transition: all 0.2s ease;
+}
+
+.dropdown-item-wrapper:hover {
+  transform: translateX(5px);
+}
+
+/* Customizing Bootstrap"s
+  native
+  Light
+  Mode
+  colors
+  globally
+  */
+:root[data-bs-theme="light"] {
+  --bs-body-bg: #fffdf1;
+  --bs-body-color: #222222;
+
+  /* Dropdowns, Modals, and Cards inherit from these */
+  --bs-tertiary-bg: #ff9644;
+
+  /* light-mode navbar color */
+  --navbar-bg: #c7d3c0;
+}
+
+/* Customizing Bootstrap's native Dark Mode colors globally */
+:root[data-bs-theme="dark"] {
+  --bs-body-bg: #303841;
+  --bs-body-color: #f5f5f5;
+
+  /* Change the dark panels/dropdown backgrounds to your specific dark grey! */
+  --bs-tertiary-bg: #2a2a2a;
+
+  /* dark-mode navbar color */
+  --navbar-bg: #4b2e2b;
+}
+
+/* Target the buttons INSIDE the settings panel on hover */
+.settings-panel .btn:hover {
+  background-color: var(--bs-tertiary-bg);
+  /* Optional: gives it a nice subtle text highlight if needed */
+  color: var(--bs-body-color);
+}
+
+.btn-theme-outline {
+  --btn-color: var(--navbar-bg);
+  color: var(--btn-color);
+  border-color: var(--btn-color);
+  background-color: transparent;
+}
+
+.btn-theme-outline:hover,
+.btn-theme-outline:focus {
+  color: #fff;
+  background-color: var(--btn-color);
+  border-color: var(--btn-color);
+}
+
+.btn-theme-toggle {
+  --btn-color: var(--navbar-bg);
+  color: var(--btn-color);
+  border: 1px solid var(--btn-color);
+  background-color: transparent;
+}
+
+.btn-theme-toggle:hover,
+.btn-theme-toggle:focus {
+  color: #fff;
+  background-color: var(--btn-color);
+  border-color: var(--btn-color);
+}
+
+.btn-theme-toggle.active {
+  color: #fff;
+  background-color: var(--btn-color);
+  border-color: var(--btn-color);
+}
+
+/* Light theme */
+[data-bs-theme="light"] .search-theme {
+  background: #fff;
+  color: #222;
+  border: 1.75px solid #ccc;
+}
+
+/* Dark theme */
+[data-bs-theme="dark"] .search-theme {
+  background: #222;
+  color: #f6e3e3;
+  border: 1.75px solid #555;
+}
+
+/* Customer header/footer style */
+.theme-header {
+  background-color: #3e3e75; /* your static color */
+  color: #ffffff; /* static text color */
+  border-bottom: 1px solid #444;
+}
+
+.theme-footer {
+  background-color: #44a1a4; /* your static color */
+  color: #ffffff; /* static text color */
+}
