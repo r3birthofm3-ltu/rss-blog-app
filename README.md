@@ -66,10 +66,10 @@ cp .env.example .env        # then edit .env (set JWT_SECRET at minimum)
 docker compose up --build
 ```
 
-Service   |  Default URL
-------------------------
-Frontend  |  http://localhost  
-API       |  http://localhost:3000
+| Service | Default URL |
+|---|---|
+| Frontend | http://localhost |
+| API | http://localhost:3000 |
 
 On startup the API container runs `prisma migrate deploy`, which creates the SQLite database from the committed migrations. Stop with `docker compose down`.
 
@@ -100,19 +100,18 @@ The frontend is then at http://localhost:3000.
 
 **Root `.env` (used by Docker Compose)**
 
-Variable                     | Description                                        | Default
------------------------------------------------------------------------------------------------
-`NEXT_PUBLIC_API_URL`        | URL the **browser** uses to reach the API          | `http://localhost:3000`
-`FRONTEND_URL`               | URL the frontend is served from (CORS and cookies) | `http://localhost` 
-`JWT_SECRET`                 | Secret used to sign tokens. **Required**           | none 
-`COOKIE_SECURE`              | Set `true` once served over HTTPS                  | `false` 
-`FRONTEND_PORT` / `API_PORT` | Host port overrides                                | `80` / `3000`                
+| Variable | Description | Default |
+|---|---|---|
+| `NEXT_PUBLIC_API_URL` | URL the **browser** uses to reach the API | `http://localhost:3000` |
+| `FRONTEND_URL` | URL the frontend is served from (CORS and cookies) | `http://localhost` |
+| `JWT_SECRET` | Secret used to sign tokens. **Required**, no default | none |
+| `COOKIE_SECURE` | Set `true` once served over HTTPS | `false` |
+| `FRONTEND_PORT` / `API_PORT` | Host port overrides | `80` / `3000` |       
 
 **API-only**
-
-Variable       | Description                           | Example
------------------------------------------------------------------------------------
-`DATABASE_URL` | SQLite path. Set by Compose in Docker | `file:/app/prisma/credsdb.db`
+| Variable | Description | Example |
+|---|---|---|
+| `DATABASE_URL` | SQLite path. Set by Compose in Docker | `file:/app/prisma/credsdb.db` |
 
 > Never commit `.env`, `.env.local` or the `.db` file. Only the `.env.example` files are tracked.
 
@@ -125,25 +124,25 @@ ER-Diagram
     Client ||--o{ FeedRequestLog : makes
 ```
 
-Model              |     Purpose                                |     Key fields 
---------------------------------------------------------------------------------------------------------------
-**User**           | Accounts                                   | `username`, `email`, `password` (hashed), `role` (`USER` / `ADMIN`), `lastViewedFeedId` |
-**Post**           | Blog posts written by users                | `title`, `slug`, `description`, `content`, `imageUrl`, `published`, `authorId` |
-**Feed**           | RSS sources                                | `url`, `title`, `isPreset`, `status` (`UP` / `DOWN` / `UNKNOWN`), `lastCheckedAt`, `lastError` |
-**Client**         | Anonymous API clients, identified by id    | `firstSeenAt`, `lastSeenAt` |
-**FeedRequestLog** | One row per feed request                   | `feedId`, `clientId`, `statusCode`, `success`, `createdAt` |
-**RequestLog**     | One row per API request (usage monitoring) | `method`, `path`, `statusCode`, `createdAt` |
+| Model | Purpose | Key fields |
+|---|---|---|
+| **User** | Accounts | `username`, `email`, `password` (hashed), `role` (`USER` / `ADMIN`), `lastViewedFeedId` |
+| **Post** | Blog posts written by users | `title`, `slug`, `description`, `content`, `imageUrl`, `published`, `authorId` |
+| **Feed** | RSS sources | `url`, `title`, `isPreset`, `status` (`UP` / `DOWN` / `UNKNOWN`), `lastCheckedAt`, `lastError` |
+| **Client** | Anonymous API clients, identified by id | `firstSeenAt`, `lastSeenAt` |
+| **FeedRequestLog** | One row per feed request | `feedId`, `clientId`, `statusCode`, `success`, `createdAt` |
+| **RequestLog** | One row per API request, used for usage monitoring | `method`, `path`, `statusCode`, `createdAt` |
 
 ## API overview
 
 > Confirm paths and payloads against the route handlers in `backend/api/app/`.
 
-Area         | Purpose 
---------------------------------------------------------------------------------
-| Auth       | Register, log in, log out and fetch the current user (sets or clears the auth cookie) 
-| Feeds      | List, add, update and remove feeds; fetch parsed feed items; refresh feed status 
-| Posts      | Create, read, update and delete posts 
-| Monitoring | `GET /health` for service health; `GET /count` for the number of client requests served
+| Area | Purpose |
+|---|---|
+| Auth | Register, log in, log out and fetch the current user (sets or clears the auth cookie) |
+| Feeds | List, add, update and remove feeds; fetch parsed feed items; refresh feed status |
+| Posts | Create, read, update and delete posts |
+| Monitoring | `GET /health` for service health; `GET /count` for the number of client requests served |
 
 
 ## RSS-to-LMS workflow
