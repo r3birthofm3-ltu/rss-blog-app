@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import { IBM_Plex_Mono } from "next/font/google";
 
 const ipm = IBM_Plex_Mono({
@@ -6,116 +7,153 @@ const ipm = IBM_Plex_Mono({
   subsets: ["latin"],
 });
 
+export const metadata: Metadata = {
+  title: "About | RSS Blog App",
+  description:
+    "A full-stack RSS server and reader: how it works, what it is built with, and who made it.",
+};
+
+const features = [
+  {
+    title: "Your feeds in one place",
+    text: "Add RSS sources and read their latest posts together, laid out so you can scan headlines, sources and dates quickly.",
+  },
+  {
+    title: "Accounts and roles",
+    text: "Sign in with your own account. Regular users and administrators get different permissions, and sessions are kept in a secure cookie.",
+  },
+  {
+    title: "Feed health tracking",
+    text: "Every feed is marked up, down or unknown, with the time of its last check and the last error, so broken sources are easy to spot.",
+  },
+  {
+    title: "Usage monitoring",
+    text: "Built-in health and request-count endpoints show whether the service is running and how many requests it has served.",
+  },
+  {
+    title: "Light and dark themes",
+    text: "Choose the theme that suits you. Your choice is remembered between visits.",
+  },
+  {
+    title: "Runs anywhere with Docker",
+    text: "The frontend and API ship as containers, so the whole app starts with a single command on a laptop or a server.",
+  },
+];
+
+const steps = [
+  {
+    title: "Source",
+    text: "Feeds are registered by URL: course blogs, announcements, research or news.",
+  },
+  {
+    title: "Ingest",
+    text: "The API fetches each feed, parses the XML and records whether the source is healthy.",
+  },
+  {
+    title: "Organise",
+    text: "Entries are stored with their author, date, summary, image and link, ready to be grouped by source or topic.",
+  },
+  {
+    title: "Display",
+    text: "The frontend presents the content for quick scanning, for example as updates inside a learning-management module.",
+  },
+];
+
+const stack = [
+  "Next.js",
+  "React",
+  "TypeScript",
+  "Bootstrap",
+  "Prisma",
+  "SQLite",
+  "JWT authentication",
+  "rss-parser",
+  "Docker Compose",
+];
+
 export default function AboutPage() {
   return (
-    <div className={ipm.className}>
-      <h2 className="mb-3">About</h2>
+    // Extra bottom margin keeps the last section clear of the fixed footer
+    <div className={`container py-5 mb-5 ${ipm.className}`}>
+      <div className="row">
+        <div className="col-lg-9 col-xl-8 mx-auto">
+          <header className="mb-5">
+            <h1 className="display-6 fw-semibold">About the App</h1>
+            <p className="lead mt-3">
+              This App is a full-stack RSS server and reader. It collects
+              posts from the feeds you choose, keeps track of which sources
+              are healthy, and presents everything in one fast, readable
+              place.
+            </p>
+          </header>
 
-      <p className="fs-5 lh-lg">
-        This project is an evolving frontend designed to integrate with an RSS
-        Server that supplies learning‑related content into an LMS environment.
-        The goal is to provide a fast, clean, and modern interface for scanning
-        posts, announcements, assignments, and other learning materials without
-        needing to open the full LMS.
-      </p>
+          <section className="mb-5" aria-labelledby="features-heading">
+            <h2 id="features-heading" className="h4 mb-3">
+              What it does
+            </h2>
+            <div className="row row-cols-1 row-cols-md-2 g-3">
+              {features.map((f) => (
+                <div className="col" key={f.title}>
+                  <div className="h-100 border rounded p-3">
+                    <h3 className="h6 fw-semibold mb-2">{f.title}</h3>
+                    <p className="mb-0 small opacity-75">{f.text}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
 
-      <p className="fs-5 lh-lg">
-        As development continues, the system will support richer feed previews,
-        improved navigation, and seamless interaction with backend services.
-        Ultimately, this interface aims to help learners, educators, and
-        administrators stay updated with the latest content delivered through
-        RSS feeds.
-      </p>
+          <section className="mb-5" aria-labelledby="how-heading">
+            <h2 id="how-heading" className="h4 mb-3">
+              How it works
+            </h2>
+            <ol className="list-group list-group-numbered">
+              {steps.map((s) => (
+                <li className="list-group-item" key={s.title}>
+                  <span className="fw-semibold">{s.title}.</span>{" "}
+                  <span className="opacity-75">{s.text}</span>
+                </li>
+              ))}
+            </ol>
+          </section>
 
-      {/* CHANGED: Swapped <p> out for <div> to allow nested <div> blocks safely */}
-      <div className="fs-5 lh-lg">
-        <p>
-          To navigate the application you can start by looking at the posts
-          <Link href="/"> here</Link>. Furthermore, you can create you own posts
-          by clicking<Link href="/feeds/NewPost"> here</Link>. This can be
-          accessed via the hamburger icon on the top right.
-        </p>
+          <section className="mb-5" aria-labelledby="stack-heading">
+            <h2 id="stack-heading" className="h4 mb-3">
+              Built with
+            </h2>
+            <ul className="list-unstyled d-flex flex-wrap gap-2 mb-0">
+              {stack.map((tech) => (
+                <li key={tech} className="border rounded-pill px-3 py-1 small">
+                  {tech}
+                </li>
+              ))}
+            </ul>
+          </section>
 
-        <div className="border p-5 rounded mb-3">
-          <img
-            src="/images/hamb_newpost.png"
-            alt="New Post"
-            className="img-fluid"
-          />
+          <section aria-labelledby="author-heading">
+            <h2 id="author-heading" className="h4 mb-3">
+              About the author
+            </h2>
+            <p>
+              Designed and built by Ahmed Saad as an end-to-end exercise in
+              full-stack development: database design, a documented API,
+              authentication, containerised deployment and an accessible
+              interface.
+            </p>
+            <p className="mb-0">
+              The source code is available on{" "}
+              <a
+                href="https://github.com/r3birthofm3-ltu/rss-blog-app"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                GitHub
+              </a>
+              .
+            </p>
+          </section>
         </div>
-
-        <p>
-          Also, on the navigation bar you can toggle between light and dark
-          mode. This menu is also accessible from the navigation bar under{" "}
-          <span className="fw-bold">Settings</span>
-        </p>
-
-        <div className="border p-5 rounded mb-3">
-          <img
-            src="/images/theme_selector.png"
-            alt="Theme selector"
-            className="img-fluid"
-            style={{ maxWidth: "300px" }}
-          />
-        </div>
-
-        <p>
-          Your site preferences will be saved via cookies. When creating posts a
-          dialog like this will appear:
-        </p>
-
-        <div className="border p-5 rounded mb-3">
-          <img
-            src="/images/create_post.png"
-            alt="Create Post"
-            className="img-fluid"
-            style={{ maxWidth: "1000px" }}
-          />
-        </div>
-
-        <p>When composing a post a drop down for image selection appears.</p>
-
-        <div className="border p-5 rounded mb-3">
-          <img
-            src="/images/edit_post.png"
-            alt="Create Post"
-            className="img-fluid"
-            style={{ maxWidth: "1000px" }}
-          />
-        </div>
-
-        <p>
-          The selected image appears as a tile for your post. When done you can
-          simply click <button className="btn btn-primary">Add Data</button> and
-          a post will be created.
-        </p>
-
-        <div className="border p-5 rounded mb-3">
-          <img
-            src="/images/posted.png"
-            alt="Create Post"
-            className="img-fluid"
-            style={{ maxWidth: "300px" }}
-          />
-        </div>
-
-        <p>
-          You can click <button className="btn btn-primary">Read more</button>{" "}
-          to read the full post or use the{" "}
-          <button className="btn btn-danger ms-2">Delete</button> button to
-          remove.
-        </p>
       </div>
-
-      <p className="fs-5 lh-lg mt-3">
-        Your comments and suggestions are welcome. Please let us know via{" "}
-        <Link
-          href="mailto:22468749@students.latrobe.edu.au"
-          className="fw-bold">
-          email
-        </Link>
-        . Happy surfing.
-      </p>
     </div>
   );
 }
