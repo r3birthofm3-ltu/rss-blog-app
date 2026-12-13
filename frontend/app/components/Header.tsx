@@ -11,9 +11,9 @@ export default function Header() {
   return (
     <header
       className={`theme-header text-center py-3 mb-0 border-bottom fixed-top theme-header ${ipm.className}`}>
-      <h5 className="mb-0">
-        <small>Assignment - Part 3</small>
-      </h5>
+      <h6 className="mb-0">
+        <small>Be Informed, Not Entertained</small>
+      </h6>
     </header>
   );
 }
